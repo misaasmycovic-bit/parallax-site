@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Модуля · Форма звука</title>
+<link rel="stylesheet" href="../../assets/stage.css">
+<link rel="stylesheet" href="sound.css">
+<main data-ps data-static-height="480">
+ <div class="ps-stage">
+  <section id="sound" class="ps-scene" data-hold="3.1" aria-label="Интерактивная скульптура">
+   <header>
+    <strong><svg viewBox="0 0 47 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.8"><path d="M3 20 11 9M10 23 23 5M20 23 33 5M30 23 43 5"/></svg>модуля</strong>
+    <span>Лаборатория звука</span>
+    <a href="../index.html">Все примеры ↗</a>
+   </header>
+   <canvas aria-hidden="true"></canvas>
+   <article class="ps-copy">
+    <p class="top"><i></i>Интерактивный этюд</p>
+    <h1>Форма<br>звука</h1>
+    <p class="lead">Меняй глубину, тембр и форму<br>одного аккорда прокруткой.</p>
+    <button class="listen" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M5 3 21 12 5 21Z"/></svg>
+      <span>Слушать</span>
+    </button>
+   </article>
+   <footer>
+    <span class="hint">Прокрути вниз ↓</span>
+    <nav aria-label="Выбрать звучание">
+     <button type="button" aria-pressed="true"><small>01</small>Импульс</button>
+     <button type="button" aria-pressed="false"><small>02</small>Волна</button>
+     <button type="button" aria-pressed="false"><small>03</small>Орбита</button>
+    </nav>
+    <output aria-hidden="true">00%</output>
+   </footer>
+  </section>
+ </div>
+</main>
+<script src="../../assets/stage.js"></script>
+<script src="../../assets/camera.js"></script>
+<script src="sound.js"></script>
+</html>

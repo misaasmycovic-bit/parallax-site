@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тихий мыс · Архитектурное бюро «Край»</title>
+<link rel="stylesheet" href="../../assets/stage.css">
+<link rel="stylesheet" href="style.css">
+
+<main data-ps>
+ <div class="ps-stage">
+  <section class="ps-scene" id="lake" data-hold="1.1" aria-label="Вид с озера">
+    <svg class="view" viewBox="0 0 1600 900" preserveAspectRatio="none" role="img" aria-label="Дом со стеклянным фасадом и деревянной террасой на скалистом берегу озера в горах"></svg>
+    <header class="ps-copy">
+      <strong><svg viewBox="0 0 45 26" aria-hidden="true"><path d="M1 25 17 3l8 11m-9 11L32 3l11 16v6H1" fill="none" stroke="currentColor" stroke-width="3"/></svg>КРАЙ</strong>
+      <button data-ps-to="drawing">План дома <span>↓</span></button>
+    </header>
+    <div class="ps-copy title">
+      <small>Архитектурное бюро</small>
+      <h1>Тихий мыс</h1>
+      <p>Дом у воды &nbsp; / &nbsp; 144 м²</p>
+    </div>
+    <button class="ps-copy next" data-ps-to="drawing"><span>↓</span> К планировке</button>
+  </section>
+  <section class="ps-scene" id="drawing" data-hold=".36" data-cut="iris" data-blend=".78" data-origin="69 55" data-origin-sm="50 64">
+    <header class="ps-copy">
+      <strong><svg viewBox="0 0 45 26" aria-hidden="true"><path d="M1 25 17 3l8 11m-9 11L32 3l11 16v6H1" fill="none" stroke="currentColor" stroke-width="3"/></svg>КРАЙ</strong>
+      <button data-ps-to="lake">Вид с озера <span>↑</span></button>
+    </header>
+    <div class="ps-copy title"><small>Тихий мыс &nbsp; / &nbsp; 144 м²</small><h2>План дома</h2></div>
+    <div class="ps-copy rooms">
+      <div role="group" aria-label="Показать зону на плане">
+        <button aria-pressed="true">Гостиная</button>
+        <button aria-pressed="false">Спальня</button>
+        <button aria-pressed="false">Терраса</button>
+      </div>
+      <p aria-live="polite">Вдоль стеклянной стены оставлен свободный проход на террасу. С дивана видно озеро.</p>
+    </div>
+    <svg class="plan" viewBox="-74 -98 946 800" data-move="0 -3 1 1.035 0" data-move-sm="0 -2 1 1.01 0" role="img" aria-label="План дома 16 на 9 метров. Гостиная слева, спальня справа, терраса по всей длине фасада" stroke="currentColor" fill="none" stroke-width="2">
+      <defs>
+        <pattern id="boards" width="12" height="10" patternUnits="userSpaceOnUse"><path d="M1 0V10" opacity=".32" stroke-width="1"/></pattern>
+        <g id="chair" fill="#f6efe0"><rect x="-18" y="-16" width="36" height="34" rx="8"/><path d="M-16-9Q0-13 16-9"/></g>
+        <g id="deck"><rect width="100" height="35" fill="#f6efe0"/><path d="M70 0V35"/></g>
+      </defs>
+      <path fill="url(#boards)" d="M0 450H800V575H0Z"/>
+      <g class="zones" stroke="none" fill="#d46a40" fill-opacity=".34">
+        <path d="M0 0H490V450H0Z"/><path d="M490 140H800V450H490Z"/><path d="M0 450H800V575H0Z"/>
+      </g>
+      <path stroke-width="5" d="M0 0V575H800V0M0 450H800"/>
+      <path stroke-width="10" d="M0 440V0H408M464 0H800V450M490 0V20 M490 70V157M490 214V450M490 140H800"/>
+      <path stroke-width="2" d="M8 0V450M792 0V450M0 442H800M408 0V56A56 56 0 0 0 464 0M490 157H547A57 57 0 0 1 490 214M490 20H540A50 50 0 0 1 490 70"/>
+      <!-- Кухня, обеденный стол, гостиная -->
+      <path d="M8 42H342V5M114 42V5M226 42V5 M21 12h48v22H21Z M244 10h54v25h-54Z"/>
+      <circle cx="258" cy="22" r="9"/><circle cx="284" cy="22" r="9"/>
+      <g transform="translate(174 146)">
+        <use href="#chair" x="-40" y="-48"/><use href="#chair" x="40" y="-48"/>
+        <g transform="rotate(180)"><use href="#chair" x="-40" y="-48"/><use href="#chair" x="40" y="-48"/></g>
+        <rect x="-85" y="-35" width="170" height="70" rx="4"/>
+      </g>
+      <rect x="145" y="239" width="230" height="151" stroke-dasharray="6 4"/>
+      <path d="M160 371V255H329V304H211V371ZM170 367V265H320M216 265V304M270 265V304M170 318H211"/>
+      <ellipse cx="280" cy="348" rx="42" ry="25"/>
+      <!-- Спальня и ванная -->
+      <path d="M678 5V101H795M690 12H783V88H690ZM555 4V36H655V4M601 50V140M557 140V103H587V140M505 85H541V135H505Z"/>
+      <path d="M789 234H668V342H789ZM750 234V342M780 242H758V282H780ZM780 294H758V334H780ZM789 188H748V225H789ZM789 351H748V390H789Z"/>
+      <path d="M558 146V184H735V146M558 146L735 184M735 146L558 184"/>
+      <use href="#deck" transform="translate(583 489) rotate(-12)"/><use href="#deck" transform="translate(599 533) rotate(-12)"/>
+      <path d="M0-20V-66M800-20V-66M-12-48H812 M-10-38l20-20M790-38l20-20M-16 0H-62M-16 450H-62M-44-12V462M-54 10l20-20M-54 460l20-20" stroke-width="1.25"/>
+      <g fill="currentColor" stroke="none" text-anchor="middle" font-size="24">
+       <text x="400" y="-63">16 м</text><text transform="translate(-54 225) rotate(-90)">9 м</text>
+       <text x="400" y="647" font-size="21" letter-spacing="5">К ОЗЕРУ ↓</text>
+      </g>
+    </svg>
+  </section>
+ </div>
+</main>
+<script src="../../assets/stage.js"></script>
+<script src="lake.js"></script>
+</html>

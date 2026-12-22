@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Семь переходов · Parallax Studio</title>
+<link rel="stylesheet" href="../../assets/stage.css">
+<link rel="stylesheet" href="cuts.css">
+<main data-ps>
+ <div class="ps-stage">
+  <section id="day" class="ps-scene" data-hold=".24">
+    <div class="ps-copy"><h1>Рассвет</h1></div>
+  </section>
+  <section id="night" class="ps-scene" data-hold=".24" data-blend="1.3" data-cut="wave" data-origin="68 39" data-origin-sm="66 43">
+    <div class="ps-copy"><h2>Закат</h2></div>
+  </section>
+ </div>
+</main>
+<header><a href="../index.html">← Все примеры</a><span>Parallax Studio</span></header>
+<aside aria-label="Проверка переходов">
+ <nav aria-label="Выбери переход">
+  <button data-id="slice">Диагональ</button>
+  <button data-id="iris">Круг</button>
+  <button data-id="wave">Волна</button>
+  <button data-id="fade">Наплыв</button>
+  <button data-id="veil">Туман</button>
+  <button data-id="pier">Колонна</button>
+  <button data-id="doors">Створки</button>
+ </nav>
+ <div class="curve">
+  <code>data-cut="wave"</code>
+  <input aria-label="Положение перехода" type="range" min="0" max="1000" value="0">
+  <button id="flip">К закату ↓</button>
+ </div>
+ <p hidden>Движение отключено в настройках устройства. Оба кадра доступны при прокрутке.</p>
+</aside>
+<script src="../../assets/stage.js"></script>
+<script src="cuts.js"></script>
+</html>

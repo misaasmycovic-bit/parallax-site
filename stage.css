@@ -1,0 +1,55 @@
+/* Structural CSS. Set type, layout, subjects, light and colour in the site's own CSS. */
+[data-ps] {position:relative; padding:0; border:0; --ps-screen:100vh}
+@supports (height:100dvh) { [data-ps] {--ps-screen:100dvh} }
+[data-ps] .ps-stage, [data-ps] .ps-scene {position:relative; isolation:isolate; box-sizing:border-box}
+[data-ps] .ps-scene {
+  min-height:var(--ps-screen); display:grid; align-content:center;
+  overflow:hidden; overflow:clip; background:var(--ps-ground,#171717);
+}
+[data-ps] .ps-plane {
+  position:absolute; inset:0; width:100%; height:100%; display:block;
+  object-fit:cover; object-position:var(--ps-focus,50% 50%); pointer-events:none;
+}
+[data-ps] .ps-copy {position:relative; z-index:6}
+[data-ps] .ps-hero {
+  position:absolute; top:0; left:0; z-index:4; height:100%; width:max-content;
+  transform:translate(-50%,-50%) translate(50vw,50vh) scale(.65);
+  pointer-events:none; transform-origin:center;
+}
+[data-ps] .ps-hero > img {display:block; width:auto; height:100%; max-width:none}
+[data-ps] .ps-hero > canvas {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+[data-ps] [data-orbit] {position:absolute; top:0; left:0; pointer-events:none; visibility:hidden}
+[data-ps].ps-on {height:calc(var(--ps-screen) * (1 + var(--ps-run)))}
+[data-ps].ps-on .ps-stage {
+  position:sticky; top:0; height:var(--ps-screen); overflow:hidden; overflow:clip;
+}
+[data-ps].ps-on .ps-scene {position:absolute; inset:0; min-height:0; visibility:hidden}
+[data-ps].ps-on .ps-scene[data-live] {visibility:visible}
+[data-ps].ps-on .ps-scene[inert] {pointer-events:none}
+[data-ps].ps-on .ps-scene[data-live] [data-orbit] {visibility:inherit}
+[data-ps] .ps-fx {pointer-events:none; position:absolute; z-index:20; display:none}
+[data-ps] .ps-edge {
+  width:150%; height:var(--ps-thickness,2px); top:0; left:50%;
+  background:var(--ps-light,#defaff); box-shadow:0 0 13px 2px var(--ps-glow,#6ccfee);
+}
+[data-ps] .ps-pier {
+  top:0; left:0; height:100%; width:var(--ps-width,clamp(130px,23vw,500px));
+  background:var(--ps-stone,#594d42) var(--ps-wall,none) center/cover no-repeat;
+}
+[data-ps] .ps-left, [data-ps] .ps-right {
+  top:0; height:100%; width:calc(50% + 1px); background-color:var(--ps-wood,#38291f);
+  background-size:cover; background-repeat:no-repeat;
+}
+[data-ps] .ps-left {left:0; background-image:var(--ps-door-l,none); background-position:right center}
+[data-ps] .ps-right {right:0; background-image:var(--ps-door-r,none); background-position:left center}
+[data-ps].ps-still .ps-fx {display:none !important}
+[data-ps].ps-still .ps-scene {position:relative; height:auto; min-height:var(--ps-screen)}
+[data-ps].ps-still [data-ps-animated], [data-ps].ps-test * {animation:none !important; transition:none !important}
+
+/* A transparent veil texture must be opaque at y=50%. A soft band under it protects the seam. */
+[data-ps] .ps-veil {
+  inset:0; width:100%; height:100%;
+  background:var(--ps-veil,none) center / 100% 100% no-repeat,
+    linear-gradient(transparent 29%,var(--ps-fog,#eee) 49%,var(--ps-fog,#eee) 51%,transparent 71%);
+}
+[data-ps] :focus-visible {outline:3px solid var(--ps-focus-ring,currentColor); outline-offset:4px}

@@ -1,0 +1,59 @@
+:root {color-scheme:dark; --ps-ground:#060a13; --accent:#9dd9ff; --side:6.3vw}
+body {background:var(--ps-ground); margin:0; color:#fafaff; font-family:"Helvetica Neue",Arial,sans-serif}
+button {border:none; padding:0; min-height:44px; font:inherit; color:inherit; background:none; cursor:pointer}
+button:focus-visible {outline:2px solid var(--accent); outline-offset:4px}
+h1 {position:absolute; height:1px; width:1px; overflow:hidden; clip-path:inset(50%)}
+canvas {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+header, footer {position:absolute; left:var(--side); right:var(--side); display:flex; align-items:center; justify-content:space-between; z-index:5}
+header {top:4.7vh}
+.brand {display:flex; align-items:center; gap:10px; font-size:18px; font-weight:700; text-transform:uppercase; letter-spacing:.16em}
+.brand svg {width:46px}
+nav {display:flex; gap:clamp(20px,3vw,70px); font-size:15px}
+nav button {color:#b6bbcf; position:relative}
+nav [aria-current], nav button:hover {color:white}
+nav [aria-current]::before {content:""; position:absolute; top:50%; right:calc(100% + 9px); transform:translateY(-50%); background:var(--accent); box-shadow:0 0 10px var(--accent); width:5px; height:5px; border-radius:100%}
+header, footer {text-shadow:0 1px 5px #060a13}
+[data-ps] .ps-scene::after {position:absolute; inset:0; content:""; background:linear-gradient(#060915a0,transparent 18%,transparent 82%,#06091580); pointer-events:none}
+.entries {position:relative; width:44vw; margin-left:var(--side); display:grid}
+article {grid-area:1/1; margin:auto 0}
+article:not(:first-child) {visibility:hidden}
+small, output {font:13px ui-monospace,Menlo,Consolas,monospace; letter-spacing:.12em}
+small {display:flex; align-items:center; gap:14px; text-transform:uppercase; color:var(--accent)}
+small::before {content:""; width:2.8em; height:1px; background:currentColor}
+h2 {font-size:min(11.4vw,23vh); line-height:1.05; letter-spacing:-.04em; font-weight:400; margin:.11em 0 .18em -.05em}
+article:nth-child(2) h2 {font-size:min(10.35vw,21vh)}
+p {font-size:clamp(16px,1.42vw,26px); max-width:22em; line-height:1.5; margin:0; color:#d5d9e4; text-wrap:pretty}
+footer {bottom:5.6vh; gap:3vw}
+#next {display:flex; gap:14px; align-items:center; font-size:16px; font-weight:500}
+#next svg {height:22px; width:22px; border-radius:50%; padding:12px; border:1px solid #adbbd577}
+#next:hover svg {color:var(--ps-ground); background:var(--accent)}
+#next.last svg {transform:rotate(180deg)}
+.meter {flex:1; height:1px; position:relative; background:#c1ccea43}
+.meter i {display:block; height:1px; background:var(--accent); transform-origin:left; transform:scaleX(0)}
+output {font-size:15px; letter-spacing:.05em; color:#fff}
+@media (max-aspect-ratio: 93/100) {
+  .entries {position:absolute; top:15%; width:calc(100% - var(--side)*2); text-align:center}
+  small {justify-content:center}
+  small::before {display:none}
+  h2, article:nth-child(2) h2 {font-size:min(20vw,11vh)}
+  p {margin-inline:auto; max-width:26em; font-size:clamp(14px,min(3.8vw,2vh),19px); line-height:1.4; text-wrap:balance}
+  header {top:2vh}
+  footer {bottom:3vh}
+}
+@media (max-width:700px), (max-height:530px) {
+  .brand {font-size:13px; gap:5px; letter-spacing:.08em}
+  .brand svg {width:31px}
+  nav {gap:19px; font-size:12px}
+  nav [aria-current]::before {right:calc(100% + 5px); width:4px; height:4px}
+  small {font-size:10px; letter-spacing:.07em}
+  #next,output {font-size:13px}
+  #next {gap:8px}
+  #next svg {width:17px; height:17px; padding:8px}
+}
+@media (max-height:540px) and (min-aspect-ratio:93/100) {
+  header {top:1vh}
+  footer {bottom:1vh}
+  p {font-size:13px; line-height:1.35}
+  h2, article:nth-child(2) h2 {font-size:min(10vw,17vh)}
+}
+@media (max-width:350px) { .brand {font-size:0} }

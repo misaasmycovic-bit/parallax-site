@@ -1,0 +1,4 @@
+interface:
+  display_name: "Parallax Studio"
+  short_description: "Сайты с параллаксом, переходами и 3D-камерой"
+  default_prompt: "Используй $parallax-studio, чтобы собрать сайт по моему описанию. Подбери движение под задачу и проверь на компьютере и телефоне."

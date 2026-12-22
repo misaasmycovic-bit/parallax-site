@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>Апогей — полёт от Земли до Марса</title>
+<link rel="stylesheet" href="../../assets/stage.css">
+<link rel="stylesheet" href="orbit.css">
+<main data-ps>
+  <div class="ps-stage">
+    <section class="ps-scene" data-hold="4.6" aria-label="От Земли до Марса">
+      <canvas aria-hidden="true"></canvas>
+      <header>
+        <div class="brand"><svg aria-hidden="true" viewBox="0 0 50 40" fill="none">
+          <circle cx="25" cy="20" r="12.5" fill="currentColor"/>
+          <ellipse cx="25" cy="20" rx="26" ry="5.6" transform="rotate(-32 25 20)" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M14 30Q30 24 39 13" stroke="#060a13" stroke-width="1.5"/>
+        </svg>Апогей</div>
+        <nav aria-label="Этапы полёта">
+          <button>Земля</button>
+          <button>Перелёт</button>
+          <button>Марс</button>
+        </nav>
+      </header>
+      <h1>От Земли до Марса</h1>
+      <div class="entries">
+        <article>
+          <small>01 &nbsp;/&nbsp; Точка отправления</small>
+          <h2>Земля</h2>
+          <p>На краю ночи вспыхивает тонкая голубая дуга. Так с орбиты выглядит рассвет.</p>
+        </article>
+        <article>
+          <small>02 &nbsp;/&nbsp; За лунной орбитой</small>
+          <h2>Перелёт</h2>
+          <p>Свет скользит по краям лунных кратеров. Впереди — месяцы полёта к Марсу.</p>
+        </article>
+        <article>
+          <small>03 &nbsp;/&nbsp; Место назначения</small>
+          <h2>Марс</h2>
+          <p>За пеленой рыжей пыли проступают тёмные разломы. Мы на орбите Красной планеты.</p>
+        </article>
+      </div>
+      <footer>
+        <button id="next">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 3v17m-7-7 7 7 7-7"/>
+          </svg>
+          <span>Начать полёт</span>
+        </button>
+        <div class="meter" aria-hidden="true"><i></i></div>
+        <output aria-hidden="true" aria-live="off">000%</output>
+      </footer>
+    </section>
+  </div>
+</main>
+<script src="../../assets/stage.js"></script>
+<script src="planets.js"></script>
+<script src="flight.js"></script>
+</html>
